@@ -158,20 +158,6 @@ export default function HomePage({
               </button>
             </div>
 
-            <div className="hp-trust-metrics">
-              <div>
-                <b>2,418+</b>
-                <span>Verified local farmers</span>
-              </div>
-              <div>
-                <b>86+ FPOs</b>
-                <span>Across 32 Tamil Nadu towns</span>
-              </div>
-              <div>
-                <b>96%</b>
-                <span>Same-day on-time delivery</span>
-              </div>
-            </div>
           </div>
 
           {/* Right Interactive Banner Spotlight */}
@@ -227,6 +213,22 @@ export default function HomePage({
                   View Batch →
                 </button>
               </div>
+            </div>
+          </div>
+        </div>
+        <div className="hp-hero-metrics-wrap">
+          <div className="hp-trust-metrics">
+            <div>
+              <b>2,418+</b>
+              <span>Verified local farmers</span>
+            </div>
+            <div>
+              <b>86+ FPOs</b>
+              <span>Across 32 Tamil Nadu towns</span>
+            </div>
+            <div>
+              <b>96%</b>
+              <span>Same-day on-time delivery</span>
             </div>
           </div>
         </div>
