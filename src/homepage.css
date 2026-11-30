@@ -747,3 +747,60 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Phone overflow repair: never let hero content retain desktop-width controls. */
+@media (max-width: 700px) {
+  .hp-main,
+  .hp-hero,
+  .hp-hero-inner,
+  .hp-hero-copy,
+  .hp-spotlight,
+  .hp-spotlight-footer {
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .hp-hero-inner {
+    gap: 26px;
+  }
+  .hp-search-bar {
+    max-width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+  .hp-search-bar input {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 9px;
+  }
+  .hp-search-bar button {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .hp-spotlight-overlay {
+    padding: 18px;
+  }
+  .hp-spotlight-overlay h3 {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+  .hp-spotlight-overlay p,
+  .hp-spotlight-overlay small,
+  .hp-spotlight-ticker,
+  .hp-spotlight-ticker span {
+    overflow-wrap: anywhere;
+  }
+}
+
+@media (max-width: 420px) {
+  .hp-search-bar {
+    grid-template-columns: 1fr;
+  }
+  .hp-search-bar button {
+    width: 100%;
+  }
+  .hp-spotlight-footer {
+    align-items: flex-start;
+  }
+}
