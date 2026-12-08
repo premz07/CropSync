@@ -1472,6 +1472,13 @@ export default function Marketplace({
         <div className="mp-top-actions">
           <button
             type="button"
+            className="mp-top-pill"
+            onClick={() => go('consumer')}
+          >
+            👤 Account & Orders
+          </button>
+          <button
+            type="button"
             className={`mp-top-pill ${wishlist.length ? 'active' : ''}`}
             onClick={() => setWishlistOpen(true)}
           >
@@ -1773,7 +1780,7 @@ export default function Marketplace({
   );
 }
 
-export function MarketplaceCart({ cart, setCart, go, pincode, showToast }) {
+export function MarketplaceCart({ cart, setCart, go, pincode, showToast, onOrderCreated }) {
   const [promo, setPromo] = useState('');
   const [promoApplied, setPromoApplied] = useState(false);
   const [slot, setSlot] = useState('today');
@@ -1811,11 +1818,55 @@ export function MarketplaceCart({ cart, setCart, go, pincode, showToast }) {
 
   const handleCheckout = () => {
     const orderId = `CS-${Math.floor(100000 + Math.random() * 900000)}`;
+    const chosenSlot = slot === 'today' ? deliveryInfo.eta : 'Tomorrow, 7 AM – 10 AM';
+    const paymentLabel =
+      payment === 'upi'
+        ? 'UPI (karthik.s@okicici)'
+        : payment === 'card'
+          ? 'RuPay Card •••• 4821'
+          : 'Cash / UPI on Delivery';
+    const newOrder = {
+      id: orderId,
+      date: 'Just now',
+      period: '30d',
+      status: 'Preparing Farm Harvest',
+      statusType: 'transit',
+      slot: chosenSlot,
+      shipTo: `Karthik Sundaram · ${deliveryInfo.city}`,
+      pincode,
+      hub: deliveryInfo.hub,
+      paymentMethod: paymentLabel,
+      courier: 'Assigning EV Cold-Chain Rider',
+      deliveryOtp: String(Math.floor(1000 + Math.random() * 9000)),
+      totalPaid: grandTotal,
+      retailMrp: mrpTotal,
+      savings: retailSavings + promoDiscount,
+      farmerPayout: Math.round(grandTotal * 0.77),
+      stepIndex: 1,
+      items: cart.map((item) => ({
+        productId: item.id,
+        name: item.name,
+        variantLabel: item.variantLabel,
+        qty: item.qty || 1,
+        price: item.price * (item.qty || 1),
+        farm: item.farm,
+        farmLocation: `${deliveryInfo.city} Direct Corridor`,
+        batchId: `CS-LIVE-${orderId.slice(-3)}`,
+        image: item.image,
+      })),
+      timeline: [
+        { time: 'Just now', label: 'Order Confirmed & Farm Harvest Assigned', done: true },
+        { time: 'Pending', label: `Grade-A Sorting & Packing at ${deliveryInfo.hub}`, done: false, current: true },
+        { time: 'Upcoming', label: 'Chilled EV Crate Dispatch', done: false },
+        { time: chosenSlot, label: `Delivery to ${deliveryInfo.city} (${pincode})`, done: false },
+      ],
+    };
+    onOrderCreated?.(newOrder);
     setOrderPlaced({
       orderId,
       total: grandTotal,
       savings: retailSavings + promoDiscount,
-      slot: slot === 'today' ? deliveryInfo.eta : 'Tomorrow, 7 AM – 10 AM',
+      slot: chosenSlot,
       city: deliveryInfo.city,
     });
     setCart([]);

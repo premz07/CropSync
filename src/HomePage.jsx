@@ -661,9 +661,9 @@ export default function HomePage({
                 <button
                   type="button"
                   className="hp-cta-secondary"
-                  onClick={() => go('signup')}
+                  onClick={() => go('consumer')}
                 >
-                  Create Consumer Account
+                  Open Consumer Dashboard
                 </button>
               </div>
             </div>
